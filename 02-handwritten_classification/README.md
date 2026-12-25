@@ -1,44 +1,78 @@
-Mini Project 02 – Medical Insurance Cost Prediction
-1. Objective
-Predict individual medical insurance costs using machine learning regression models. This project applies concepts from Module 2 of the Inria Scikit-learn MOOC, focusing on model evaluation, overfitting, underfitting, and hyperparameter selection.
-2. Dataset
-- Source: Medical Cost Personal Datasets (Kaggle).
-- Target: Medical insurance charges (charges).
-- Task: Regression on tabular data.
-3. Workflow
-1. Load the dataset using Pandas and Pathlib and perform exploratory data analysis (EDA).
-2. Split the dataset into training and held-out test sets.
-3. Build preprocessing steps and combine them with each model using a Pipeline.
-4. Compare Dummy Regressor, KNN Regressor, and Linear Regression using cross-validation.
-5. Use a validation curve to explore n_neighbors from 1 to 100, then narrow the search to 1–20.
-6. Train the selected model on the full training set and evaluate it on the held-out test set.
-4. Model Evaluation
-Mean Absolute Error (MAE) is the primary evaluation metric. Cross-validation uses ShuffleSplit with 40 splits and a validation size of 20%.
-Cross-Validation Results Before Tuning
-Model	Train MAE	Validation MAE (mean ± std)
-Dummy Regressor (median)	8,263.55	8,356.96 ± 635.20
-Linear Regression	4,213.05	4,265.91 ± 206.29
-KNN Regressor (k = 5)	2,945.96	3,693.89 ± 258.21
-KNN achieves the lowest validation MAE despite having a larger gap between training and validation performance than Linear Regression.
-Validation Curve
-- At k = 1, the training MAE is nearly zero, indicating strong overfitting.
-- At k = 2, the validation MAE is among the lowest observed, while the training-validation gap is smaller than at k = 1.
-- As k increases, both training and validation MAE tend to increase, suggesting higher bias.
-Based on these observations, k = 2 is selected for the final KNN evaluation.
-Test Set Results
-Model	R²	MAE
-KNN (k = 2)	0.7632	—
-Linear Regression	0.7836	4,181.19
-The KNN test MAE has not yet been recorded in this table.
+# Mini Project 02 – Medical Insurance Cost Prediction
 
-Linear Regression achieves a higher R² than KNN, but R² and MAE measure prediction errors differently. Since MAE was selected as the primary metric, model selection remains based on cross-validation MAE.
-5. Conclusion
-KNN is selected based on its cross-validation performance under MAE. The validation curve helps identify a suitable hyperparameter range and illustrates the bias-variance trade-off.
+## 1. Objective
 
-This project demonstrates that reducing overfitting does not necessarily improve predictive performance. Reliable model selection requires consistent evaluation metrics and a held-out test set that is not used during hyperparameter tuning.
-6. Technologies Used
+Predict medical insurance costs using machine learning regression models. This project applies concepts from Module 2 of the Inria Scikit-learn MOOC, focusing on model evaluation, overfitting, underfitting, and hyperparameter tuning.
+
+## 2. Dataset
+
+- Source: Medical Cost Personal Datasets (Kaggle)
+- Target: `charges`
+- Task: Regression
+
+## 3. Workflow
+
+- Load the dataset using Pandas and Pathlib.
+- Perform exploratory data analysis (EDA).
+- Split the dataset into training and test sets.
+- Build preprocessing and model pipelines.
+- Compare models using cross-validation.
+- Analyze overfitting and underfitting using validation curves.
+- Select suitable hyperparameters.
+- Evaluate the final model on the test set.
+
+## 4. Model Evaluation
+
+MAE (Mean Absolute Error) is used as the primary evaluation metric.
+
+Cross-validation configuration:
+- Method: ShuffleSplit
+- Number of splits: 40
+- Validation size: 20%
+- Scoring: `neg_mean_absolute_error`
+
+### Cross-Validation Results
+
+| Model | Train MAE | Validation MAE |
+|---|---:|---:|
+| Dummy Regressor | 8263.55 | 8356.96 ± 635.20 |
+| Linear Regression | 4213.05 | 4265.91 ± 206.29 |
+| KNN (k = 5) | 2945.96 | 3693.89 ± 258.21 |
+
+KNN achieves the lowest validation MAE despite showing a larger training-validation gap than Linear Regression.
+
+## 5. Hyperparameter Tuning
+
+A validation curve is used to evaluate different values of `n_neighbors`.
+
+- k = 1: Strong overfitting.
+- k = 2: Low validation MAE with reduced overfitting compared to k = 1.
+- Larger k: Increasing bias and decreasing predictive performance.
+
+Based on these observations, `n_neighbors = 2` is selected for the final KNN model.
+
+## 6. Test Set Results
+
+| Model | R² | MAE |
+|---|---:|---:|
+| KNN (k = 2) | 0.7632 | TBD |
+| Linear Regression | 0.7836 | 4181.19 |
+
+Although Linear Regression achieves a higher R², this does not necessarily mean it is the better model. R² is based on squared errors, while MAE measures average absolute error.
+
+Since MAE is the primary evaluation metric throughout this project, model selection remains based on cross-validation MAE.
+
+## 7. Conclusion
+
+KNN is selected based on its cross-validation performance. The validation curve demonstrates the trade-off between bias and variance.
+
+This project shows that reducing overfitting does not necessarily improve generalization. Model selection should be based on validation performance and consistent evaluation metrics.
+
+## 8. Technologies Used
+
 - Python
-- Pandas and NumPy
+- NumPy
+- Pandas
 - Matplotlib
 - Scikit-learn
 - Jupyter Notebook

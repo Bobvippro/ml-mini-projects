@@ -55,7 +55,7 @@ Based on these observations, `n_neighbors = 2` is selected for the final KNN mod
 
 | Model | R² | MAE |
 |---|---:|---:|
-| KNN (k = 2) | 0.7632 | TBD |
+| KNN (k = 2) | 0.7632 | 0.7836 |
 | Linear Regression | 0.7836 | 4181.19 |
 
 Although Linear Regression achieves a higher R², this does not necessarily mean it is the better model. R² is based on squared errors, while MAE measures average absolute error.
